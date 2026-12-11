@@ -1485,6 +1485,7 @@ class PrivleapCommon:
                             current_auth_group_ids = []
                             current_target_user_id = None
                             current_target_group_id = None
+                            current_stream_stdin = None
                     else:
                         first_header_parsed = True
 
@@ -1665,6 +1666,12 @@ class PrivleapCommon:
                                 f"'{current_action_name}'"
                             )
                     elif config_key == "StreamStdin":
+                        if current_stream_stdin is not None:
+                            return (
+                                f"{config_file}:{line_idx}:error:"
+                                f"Multiple 'StreamStdin' keys in action "
+                                f"'{current_action_name}'"
+                            )
                         config_val = config_val.lower()
                         if config_val == "true":
                             current_stream_stdin = True
